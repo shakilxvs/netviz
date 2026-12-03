@@ -1,4 +1,5 @@
 """Unit tests for NetViz network diagnostics."""
+import socket
 import unittest
 from unittest.mock import patch
 from netdiag import diagnose, resolve_host, tcp_probe
@@ -15,7 +16,7 @@ class NetdiagTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["addresses"], ["203.0.113.8"])
 
-    @patch("netdiag.socket.getaddrinfo", side_effect=OSError("lookup failed"))
+    @patch("netdiag.socket.getaddrinfo", side_effect=socket.gaierror("lookup failed"))
     def test_dns_failure(self, _mock_dns):
         self.assertFalse(resolve_host("bad.invalid")["ok"])
 
