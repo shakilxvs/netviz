@@ -1,0 +1,10 @@
+[package]
+name = "netviz-netdiag"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free DNS and TCP diagnostics companion for NetViz"
+license = "MIT"
+
+[[bin]]
+name = "netdiag"
+path = "src/main.rs"
