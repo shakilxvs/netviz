@@ -3,6 +3,7 @@ package main
 import (
 	"net"
 	"sort"
+	"strconv"
 	"time"
 )
 
@@ -49,7 +50,7 @@ func ResolveHost(host string, port int) Result {
 func TCPProbe(host string, port int, timeout time.Duration) Result {
 	start := time.Now()
 	result := Result{Host: host, Port: port}
-	conn, err := net.DialTimeout("tcp", net.JoinHostPort(host, itoa(port)), timeout)
+	conn, err := net.DialTimeout("tcp", net.JoinHostPort(host, strconv.Itoa(port)), timeout)
 	result.DurationMS = float64(time.Since(start).Microseconds()) / 1000
 	if err != nil {
 		result.Error = err.Error()
