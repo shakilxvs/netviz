@@ -2,7 +2,7 @@
 
 > Watch your data travel across the internet in real time.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/netviz)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/shakilxvs/netviz)
 
 ## What it does
 
@@ -39,7 +39,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/netviz.git
+git clone https://github.com/shakilxvs/netviz.git
 
 # Navigate to project
 cd netviz
@@ -141,6 +141,27 @@ Edit `data/nodes.ts` to add your own nodes:
   color: "#3b82f6",
 }
 ```
+
+## Network Diagnostics Toolkits
+
+NetViz also includes small, dependency-free command-line tools for measuring DNS
+resolution and TCP connectivity. These tools perform real checks against the
+host and port supplied by the operator; they do not scan port ranges or capture
+third-party traffic.
+
+| Language | Location | Run |
+|---|---|---|
+| Python | `tools/python-netdiag` | `python tools/python-netdiag/cli.py example.com --pretty` |
+| Go | `tools/go-netdiag` | `cd tools/go-netdiag && go run . --pretty example.com` |
+| Rust | `tools/rust-netdiag` | `cd tools/rust-netdiag && cargo run -- example.com` |
+
+### Run the test suites
+
+- Python: `cd tools/python-netdiag && python -m unittest -v`
+- Go: `cd tools/go-netdiag && go test -v ./...`
+- Rust: `cd tools/rust-netdiag && cargo test --locked`
+
+GitHub Actions runs all three suites when these toolkits change.
 
 ## License
 
