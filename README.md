@@ -157,6 +157,11 @@ third-party traffic.
 
 ### Run the test suites
 
+Run every language test suite from the repository root with `make test`.
+Run static checks with `make check-python check-go check-rust`.
+
+Individual commands:
+
 - Python: `cd tools/python-netdiag && python -m unittest -v`
 - Go: `cd tools/go-netdiag && go test -v ./...`
 - Rust: `cd tools/rust-netdiag && cargo test --locked`

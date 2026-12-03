@@ -1,0 +1,47 @@
+name: Polyglot quality checks
+
+on:
+  pull_request:
+    paths:
+      - "tools/python-netdiag/**"
+      - "tools/go-netdiag/**"
+      - "tools/rust-netdiag/**"
+      - "Makefile"
+      - ".github/workflows/polyglot-quality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/python-netdiag/**"
+      - "tools/go-netdiag/**"
+      - "tools/rust-netdiag/**"
+      - "Makefile"
+      - ".github/workflows/polyglot-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make check-python
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: make check-go
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: make check-rust
